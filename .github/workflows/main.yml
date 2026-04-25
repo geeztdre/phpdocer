@@ -1,0 +1,11 @@
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          docker pull php:8.2-apache
+          docker save php:8.2-apache > image.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: image.tar
